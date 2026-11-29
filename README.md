@@ -1,6 +1,31 @@
 # 🚀 Instalador Desatendido de Software para Windows 10 y 11
 
+<div align="center">
+
+| 🇪🇸 [Español](README.md) | 🇬🇧 [English](README_EN.md) | 🇦🇸 [Bable / Asturianu](README_AST.md) |
+| :---: | :---: | :---: |
+
+<img src="assets/castana-zuecos-champignon.svg" alt="Castaña, zuecos y champiñón" width="720" />
+
+*Castaña, zuecos y champiñón — símbolos de la tierra y del oficio asturiano*
+
+</div>
+
 Este proyecto proporciona un sistema de instalación silenciosa y desatendida diseñado para configurar rápidamente un equipo nuevo o recién formateado con Windows 10 o Windows 11.
+
+---
+
+## 🌐 Idiomas / Languages / Llingües
+
+La documentación está disponible en tres idiomas:
+
+| Idioma | README | Guía didáctica |
+| :--- | :--- | :--- |
+| **Español** | [README.md](README.md) | [GUIA_DIDACTICA.md](GUIA_DIDACTICA.md) |
+| **English** | [README_EN.md](README_EN.md) | [GUIA_DIDACTICA_EN.md](GUIA_DIDACTICA_EN.md) |
+| **Bable (asturianu)** | [README_AST.md](README_AST.md) | [GUIA_DIDACTICA_AST.md](GUIA_DIDACTICA_AST.md) |
+
+El **bable** (también llamado *asturianu*) es la lengua tradicional de Asturias. Las versiones en bable usan la terminología propia de la zona para los elementos de la imagen: **castaña**, **zuecos** y **champiñón**.
 
 ---
 
@@ -222,40 +247,46 @@ El script es **idempotente**: puede ejecutarse varias veces sobre el mismo equip
 
 ---
 
-## 🔁 Mirror Automático GitHub → GitLab
+## 🔁 Mirror Automático Bidireccional GitHub ↔ GitLab
 
-El repositorio se replica automáticamente en GitLab mediante **GitHub Actions**:
+Los dos repositorios se sincronizan automáticamente **en ambos sentidos**:
 
-- **Origen (principal):** https://github.com/BENDER35/script_insbasic_10-11
-- **Espejo:** https://gitlab.com/BENDER_5000/script_insbasic_10-11
+- **GitHub:** https://github.com/BENDER35/script_insbasic_10-11
+- **GitLab:** https://gitlab.com/BENDER_5000/script_insbasic_10-11
 
-Cada `push` de ramas o tags, cada borrado de rama/tag y una ejecución programada cada 6 horas sincronizan **todas las ramas y tags** desde GitHub hacia GitLab. El espejo es **unidireccional** a propósito, para evitar bucles y divergencias: GitHub es la fuente de verdad y GitLab la copia de seguridad.
+| Dirección | Mecanismo | Disparador |
+| :--- | :--- | :--- |
+| **GitHub → GitLab** | GitHub Actions (`.github/workflows/mirror-to-gitlab.yml`) | `push`, `delete`, programación cada 6 h y ejecución manual |
+| **GitLab → GitHub** | Push mirror nativo de GitLab (ID `4172568`) | Cada cambio de refs en GitLab + reintento automático |
 
 ### Cómo funciona
 
-1. El workflow `.github/workflows/mirror-to-gitlab.yml` se ejecuta en cada evento.
-2. Configura una clave SSH de despliegue (guardada como secreto `GITLAB_MIRROR_KEY`) y valida la huella de `gitlab.com`.
-3. Clona el repositorio de GitHub y hace `git push --prune` de `refs/heads/*` y `refs/tags/*` al remoto de GitLab.
-4. Las ramas o tags eliminados en GitHub también se eliminan en GitLab.
+1. **GitHub → GitLab:** el workflow configura la clave SSH de despliegue (`GITLAB_MIRROR_KEY`), clona GitHub y hace `git push --atomic --prune` de `refs/heads/*` y `refs/tags/*` a GitLab, con 5 reintentos y verificación final del SHA.
+2. **GitLab → GitHub:** el *push mirror* de GitLab usa una clave SSH dedicada (registrada como deploy key en GitHub con permiso de escritura) y las huellas de `github.com` verificadas.
+3. No hay bucles: un push que no cambia refs no genera Nuevos eventos de sincronización.
 
 ### Verificación manual
 
 ```bash
-# SHA de GitHub
+# SHA en GitHub
 gh api repos/BENDER35/script_insbasic_10-11/commits/main --jq .sha
 
-# SHA del espejo en GitLab
+# SHA en GitLab
 glab api projects/88547555/repository/commits/main | python3 -c "import sys,json;print(json.load(sys.stdin)['id'])"
 
-# Estado de la última ejecución
+# Estado del mirror GitLab -> GitHub
+glab api projects/88547555/remote_mirrors/4172568 \
+  | python3 -c "import sys,json;d=json.load(sys.stdin);print(d['update_status'], d['last_error'])"
+
+# Estado de los workflows
 gh run list --workflow=mirror-to-gitlab.yml --limit 5
 ```
 
-Si ambos SHA coinciden, el espejo está sincronizado.
+Si ambos SHA coinciden y `last_error` es `null`, la sincronización está correcta.
 
 ### Mantenimiento
 
-- La clave de despliegue se gestiona en **GitLab → Settings → Repository → Deploy keys** (con permiso de escritura).
-- El secreto se gestiona en **GitHub → Settings → Secrets and variables → Actions → `GITLAB_MIRROR_KEY`**.
-- Para forzar una sincronización inmediata: **Actions → Mirror to GitLab → Run workflow**.
-- Si el namespace de GitLab cambia, actualiza `GITLAB_URL` en el workflow.
+- Clave GitHub → GitLab: **GitLab → Settings → Repository → Deploy keys** (`GitHub Actions Mirror`, con escritura) y secreto **GitHub → Settings → Secrets and variables → Actions → `GITLAB_MIRROR_KEY`**.
+- Clave GitLab → GitHub: **GitHub → Settings → Deploy keys** (`GitLab Push Mirror`, con escritura) y **GitLab → Settings → Repository → Mirroring repositories**.
+- Forzar una sincronización: **Actions → Mirror to GitLab → Run workflow** o el botón de sincronización del mirror en GitLab.
+- Si cambia el namespace de GitLab, actualiza `GITLAB_URL` en el workflow y la URL del mirror en GitLab.

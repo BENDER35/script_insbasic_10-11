@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" role="img" aria-labelledby="title desc">
+  <title id="title">Castaña, zuecos y champiñón</title>
+  <desc id="desc">Ilustración centrada con una castaña, un par de zuecos asturianos y un champiñón sobre un fondo crema.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf3e4"/>
+      <stop offset="1" stop-color="#f2e2c4"/>
+    </linearGradient>
+    <linearGradient id="nut" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a85b2a"/>
+      <stop offset="0.55" stop-color="#7a3a17"/>
+      <stop offset="1" stop-color="#4f2410"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b23a2b"/>
+      <stop offset="1" stop-color="#7d2119"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8a55e"/>
+      <stop offset="1" stop-color="#a46c2c"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7a5a32" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#7a5a32" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="880" height="330" rx="28" fill="url(#bg)"/>
+  <ellipse cx="440" cy="278" rx="330" ry="26" fill="url(#shadow)"/>
+
+  <!-- Castaña -->
+  <g transform="translate(148 76)">
+    <ellipse cx="84" cy="182" rx="66" ry="13" fill="#6b4a2a" opacity="0.18"/>
+    <path d="M84 34 C126 34 152 76 150 124 C148 172 120 198 84 198 C48 198 20 172 18 124 C16 76 42 34 84 34 Z" fill="url(#nut)"/>
+    <path d="M84 42 C114 44 134 74 134 110" fill="none" stroke="#d79a5b" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+    <path d="M22 74 C56 58 112 58 146 74 C140 50 114 30 84 30 C54 30 28 50 22 74 Z" fill="#5b2d13"/>
+    <path d="M30 72 C64 56 104 56 138 72" fill="none" stroke="#e0b276" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+    <path d="M84 30 C82 18 88 10 98 6" fill="none" stroke="#5b2d13" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="62" cy="128" r="5" fill="#3a1a0b" opacity="0.35"/>
+  </g>
+
+  <!-- Zuecos (par) -->
+  <g transform="translate(340 96)">
+    <ellipse cx="104" cy="166" rx="110" ry="14" fill="#6b4a2a" opacity="0.18"/>
+    <!-- zueco trasero -->
+    <g transform="translate(12 -6) rotate(-6 60 90)">
+      <path d="M20 36 C34 24 74 22 92 34 C104 42 104 62 98 86 L92 138 C90 154 80 160 52 160 C26 160 16 152 16 138 L14 66 C13 52 14 42 20 36 Z" fill="url(#wood)" stroke="#8a5a22" stroke-width="3"/>
+      <path d="M24 40 C40 32 70 32 86 40 C82 56 76 68 62 72 C46 76 32 62 24 40 Z" fill="#f0cf95" stroke="#8a5a22" stroke-width="3"/>
+      <path d="M22 128 C46 136 70 136 94 126" fill="none" stroke="#8a5a22" stroke-width="3" opacity="0.6"/>
+      <path d="M40 150 L40 160 M64 150 L64 160" stroke="#7c4d1b" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <!-- zueco delantero -->
+    <g transform="translate(92 4) rotate(5 60 90)">
+      <path d="M20 36 C34 24 74 22 92 34 C104 42 104 62 98 86 L92 138 C90 154 80 160 52 160 C26 160 16 152 16 138 L14 66 C13 52 14 42 20 36 Z" fill="url(#wood)" stroke="#8a5a22" stroke-width="3"/>
+      <path d="M24 40 C40 32 70 32 86 40 C82 56 76 68 62 72 C46 76 32 62 24 40 Z" fill="#f0cf95" stroke="#8a5a22" stroke-width="3"/>
+      <path d="M22 128 C46 136 70 136 94 126" fill="none" stroke="#8a5a22" stroke-width="3" opacity="0.6"/>
+      <path d="M40 150 L40 160 M64 150 L64 160" stroke="#7c4d1b" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Champiñón -->
+  <g transform="translate(634 62)">
+    <ellipse cx="76" cy="202" rx="72" ry="13" fill="#6b4a2a" opacity="0.18"/>
+    <path d="M58 106 C58 146 52 174 46 194 C44 202 52 206 76 206 C100 206 108 202 106 194 C100 174 94 146 94 106 Z" fill="#f2e4cb" stroke="#c9ac82" stroke-width="3"/>
+    <path d="M62 150 C70 156 82 156 90 150" fill="none" stroke="#d8bd93" stroke-width="4" stroke-linecap="round"/>
+    <path d="M20 112 C20 66 44 32 76 32 C108 32 132 66 132 112 C132 124 122 130 108 130 L44 130 C30 130 20 124 20 112 Z" fill="url(#cap)" stroke="#5e1712" stroke-width="3"/>
+    <ellipse cx="76" cy="128" rx="56" ry="10" fill="#e8d5af" stroke="#5e1712" stroke-width="3"/>
+    <circle cx="52" cy="78" r="9" fill="#f7ead2" opacity="0.92"/>
+    <circle cx="88" cy="60" r="7" fill="#f7ead2" opacity="0.92"/>
+    <circle cx="104" cy="90" r="8" fill="#f7ead2" opacity="0.92"/>
+    <circle cx="66" cy="102" r="5" fill="#f7ead2" opacity="0.92"/>
+    <path d="M40 54 C52 42 66 38 78 38" fill="none" stroke="#e07a68" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <!-- Detalles decorativos -->
+  <g opacity="0.75">
+    <path d="M268 244 C274 234 286 232 292 238 C286 248 274 250 268 244 Z" fill="#8ca153"/>
+    <path d="M600 250 C606 240 618 238 624 244 C618 254 606 256 600 250 Z" fill="#8ca153"/>
+  </g>
+</svg>

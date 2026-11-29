@@ -59,7 +59,7 @@ jobs:
           # Reintentos con espera creciente: absorbe rechazos transitorios del
           # pre-receive hook de GitLab (por ejemplo, tras rotar la deploy key).
           for attempt in 1 2 3 4 5; do
-            if git push --atomic --prune gitlab '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'; then
+            if git push --atomic --prune -o ci.skip gitlab '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'; then
               echo "Push a GitLab correcto (intento $attempt)."
               break
             fi

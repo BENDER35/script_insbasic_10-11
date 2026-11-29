@@ -1,6 +1,31 @@
 # 🎓 Guía Didáctica: Arquitectura y Funcionamiento del Instalador Desatendido
 
+<div align="center">
+
+| 🇪🇸 [Español](GUIA_DIDACTICA.md) | 🇬🇧 [English](GUIA_DIDACTICA_EN.md) | 🇦🇸 [Bable / Asturianu](GUIA_DIDACTICA_AST.md) |
+| :---: | :---: | :---: |
+
+<img src="assets/castana-zuecos-champignon.svg" alt="Castaña, zuecos y champiñón" width="720" />
+
+*Castaña, zuecos y champiñón — símbolos de la tierra y del oficio asturiano*
+
+</div>
+
 Esta guía didáctica explica en profundidad cómo funciona el sistema de despliegue automatizado contenido en este repositorio, los fundamentos de PowerShell aplicados a la administración de sistemas y cómo evitar los errores más comunes al automatizar tareas en Windows.
+
+---
+
+## 🌐 Idiomas / Languages / Llingües
+
+Esta guía y el README están disponibles en **español**, **inglés** y **bable (asturianu)**:
+
+| Idioma | README | Guía didáctica |
+| :--- | :--- | :--- |
+| **Español** | [README.md](README.md) | [GUIA_DIDACTICA.md](GUIA_DIDACTICA.md) |
+| **English** | [README_EN.md](README_EN.md) | [GUIA_DIDACTICA_EN.md](GUIA_DIDACTICA_EN.md) |
+| **Bable (asturianu)** | [README_AST.md](README_AST.md) | [GUIA_DIDACTICA_AST.md](GUIA_DIDACTICA_AST.md) |
+
+El bable conserva las denominaciones tradicionales de los elementos de la ilustración: **castaña**, **zuecos** y **champiñón**.
 
 ---
 
@@ -461,3 +486,30 @@ También se incorporan **Chocolatey** y **Scoop** como herramientas de segundo n
    Comprueba siempre si el software ya está instalado antes de descargarlo o ejecutarlo. Esto permite relanzar el script tras un fallo sin repetir trabajo y evita reinstalaciones innecesarias. En Windows conviven varios mecanismos de detección (WinGet, Appx/MSIX y registro `Uninstall`), por lo que conviene combinarlos según el tipo de aplicación.
 7. **Gestiona la política de ejecución con criterio:**
    `Unrestricted` facilita la ejecución de scripts locales, pero elimina la comprobación de firma. Para uso puntual es preferible `-ExecutionPolicy Bypass` en el proceso; para uso persistente, valora `RemoteSigned`. Ten en cuenta que una GPO siempre tiene prioridad y no puede sobrescribirse desde un script.
+
+---
+
+## 6. Sincronización bidireccional GitHub ↔ GitLab
+
+El repositorio se mantiene duplicado en dos proveedores mediante dos mecanismos complementarios, uno por dirección:
+
+- **GitHub → GitLab**: workflow `mirror-to-gitlab.yml` de GitHub Actions. Usa la clave de despliegue `GITLAB_MIRROR_KEY` y hace `git push --atomic --prune` con reintentos y verificación del SHA de `main`.
+- **GitLab → GitHub**: *push mirror* nativo de GitLab (ID `4172568`). Usa una clave SSH dedicada añadida como deploy key en GitHub y las huellas de `github.com` previamente registradas.
+
+### ¿Por qué no se produce un bucle?
+
+Cada sincronización solo mueve refs que han cambiado. Cuando el receptor ya está al día, `git push` no actualiza ninguna referencia y, por tanto, no dispara un nuevo evento. Además, el push del workflow incluye la opción `-o ci.skip` para no provocar pipelines innecesarios en GitLab.
+
+### Comprobación
+
+```bash
+# SHA en ambos extremos
+gh api repos/BENDER35/script_insbasic_10-11/commits/main --jq .sha
+glab api projects/88547555/repository/commits/main | python3 -c "import sys,json;print(json.load(sys.stdin)['id'])"
+
+# Estado del mirror de GitLab hacia GitHub
+glab api projects/88547555/remote_mirrors/4172568 \
+  | python3 -c "import sys,json;d=json.load(sys.stdin);print(d['update_status'], d['last_error'])"
+```
+
+Un `update_status: finished` con `last_error: null` y SHAs idénticos confirma que el espejo bidireccional funciona.
