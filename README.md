@@ -290,3 +290,17 @@ Si ambos SHA coinciden y `last_error` es `null`, la sincronización está correc
 - Clave GitLab → GitHub: **GitHub → Settings → Deploy keys** (`GitLab Push Mirror`, con escritura) y **GitLab → Settings → Repository → Mirroring repositories**.
 - Forzar una sincronización: **Actions → Mirror to GitLab → Run workflow** o el botón de sincronización del mirror en GitLab.
 - Si cambia el namespace de GitLab, actualiza `GITLAB_URL` en el workflow y la URL del mirror en GitLab.
+
+## Uso en Windows
+
+- **WSL2 (recomendado):** `wsl --install`, después abre Ubuntu y ejecuta los scripts `.sh` como en Linux.
+- **PowerShell nativo:** los scripts de espejo tienen versión `.ps1` en `scripts/`:
+
+```powershell
+$env:GITLAB_TOKEN = "tu-token-de-gitlab"
+.\scripts\mirror-to-gitlab.ps1
+$env:GH_TOKEN = "tu-token-de-github"
+.\scripts\mirror-to-github.ps1
+```
+
+- Si el script principal solo existe en Bash, ejecútalo desde WSL o Git Bash.
