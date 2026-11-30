@@ -519,3 +519,11 @@ Un `update_status: finished` con `last_error: null` y SHAs idénticos confirma q
 1. Instala WSL2 con `wsl --install` y trabaya dende la distro Ubuntu.
 2. Pa sincronizar espeyos dende PowerShell, define `GITLAB_TOKEN` o `GH_TOKEN` y executa’l `.ps1` correspondiente en `scripts/`.
 3. Comprueba’l resultáu con `git status` y `git ls-remote` en dambes plataformes.
+
+
+## Apéndiz: Android
+
+1. Instala Termux dende F-Droid (non de Google Play) y executa `pkg update && pkg install git openssh`.
+2. Clona’l repositoriu: `git clone <url> && cd <repo>`.
+3. Pa sincronizar espeyos dende’l móvil, define `GITLAB_TOKEN` o `GH_TOKEN` y executa `scripts/mirror-to-gitlab.termux.sh` o `scripts/mirror-to-github.termux.sh`.
+4. Comprueba con `git status`, `git ls-remote` y viendo los cambios na otra plataforma.
