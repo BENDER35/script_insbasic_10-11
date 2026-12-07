@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # ESPEJO ESTANDAR
-# GitHub Actions -> GitLab: empuja ramas y etiquetas a GitLab.
+# GitHub -> GitLab: empuja ramas y etiquetas a GitLab.
 set -euo pipefail
 
 : "${GITLAB_TOKEN:?Define GITLAB_TOKEN (secreto en GitHub)}"
 
-GITLAB_REPO="${GITLAB_REPO:-BENDER_5000/script_insbasic_10-11.git}"
+GITLAB_REPO="${GITLAB_REPO:-BENDER_5000/sc_basic_11.git}"
 REMOTE_URL="${MIRROR_URL:-https://oauth2:${GITLAB_TOKEN}@gitlab.com/${GITLAB_REPO}}"
 REMOTE_NAME="gitlab-mirror"
 

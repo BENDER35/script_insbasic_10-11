@@ -1,4 +1,9 @@
-# 🚀 Instalador Desatendido de Software para Windows 10 y 11
+# Mirror Status
+- GitHub: https://github.com/BENDER35/sc_basic_11
+- GitLab: https://gitlab.com/BENDER_5000/sc_basic_11
+
+This project is mirrored between GitHub and GitLab for backup and accessibility.
+
 
 <div align="center">
 
